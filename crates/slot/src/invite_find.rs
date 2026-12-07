@@ -12,7 +12,7 @@ struct Ask {
 fn carts_for(root: &Path, platform: Platform) -> Vec<(String, PathBuf)> {
     let platforms: &[Platform] = match platform.hardware() {
         Platform::Gba => &[Platform::Gba, Platform::Gbav],
-        Platform::Gb => &[Platform::Gb],
+        Platform::Gb => &[Platform::Gb, Platform::Sgb],
         Platform::Gbc => &[Platform::Gbc],
         _ => &[],
     };

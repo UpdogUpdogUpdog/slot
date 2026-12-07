@@ -178,7 +178,10 @@ impl Studio {
             rows.push(Row::LabelColor);
         }
         rows.extend([Row::Color, Row::Finish]);
-        if matches!(self.cart.platform, Platform::Gb | Platform::Gbc) {
+        if matches!(
+            self.cart.platform,
+            Platform::Gb | Platform::Gbc | Platform::Sgb
+        ) {
             rows.push(Row::Shape);
         }
         rows

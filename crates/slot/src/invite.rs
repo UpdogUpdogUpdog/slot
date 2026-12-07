@@ -57,7 +57,9 @@ fn core_from(byte: u8) -> Option<Core> {
 
 fn platform_byte(platform: Platform) -> u8 {
     match platform {
-        Platform::Gb => 1,
+        // An SGB cart is a Game Boy cart to the other handheld, so a stock
+        // slot still finds its own copy on its GB shelf.
+        Platform::Gb | Platform::Sgb => 1,
         Platform::Gbc => 2,
         Platform::Gba | Platform::Gbav => 3,
         #[cfg(feature = "nds")]

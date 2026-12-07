@@ -62,6 +62,7 @@ impl Core {
             _ if platform == Platform::Nds => self == Core::Dsperate,
             Core::Mgba => true,
             Core::Gpsp => platform.hardware() == Platform::Gba,
+            // Gambatte has no Super Game Boy mode, so the SGB shelf is mGBA's alone.
             Core::Gambatte => matches!(platform, Platform::Gb | Platform::Gbc),
             #[cfg(feature = "nds")]
             Core::Dsperate => false,
@@ -72,6 +73,7 @@ impl Core {
         match platform {
             Platform::Gba | Platform::Gbav => [Core::Mgba, Core::Gpsp],
             Platform::Gb | Platform::Gbc => [Core::Mgba, Core::Gambatte],
+            Platform::Sgb => [Core::Mgba, Core::Mgba],
             #[cfg(feature = "nds")]
             Platform::Nds => [Core::Dsperate, Core::Dsperate],
         }

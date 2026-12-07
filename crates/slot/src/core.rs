@@ -177,7 +177,22 @@ pub fn palette_for(
     rom: &Path,
     link: Option<u8>,
 ) -> Option<GbColors> {
-    (link.is_none() && platform.hardware() != Platform::Gba && dmg_only(rom)).then_some(chosen)
+    (link.is_none()
+        && platform != Platform::Sgb
+        && platform.hardware() != Platform::Gba
+        && dmg_only(rom))
+    .then_some(chosen)
+}
+
+/// The Game Boy model mGBA should boot. The SGB shelf always runs as a Super
+/// Game Boy so enhanced games send their own palettes (borders stay off); a
+/// chosen palette needs the plain Game Boy, and the rest is left to mGBA.
+pub fn gb_model(platform: Platform, palette: Option<GbColors>) -> &'static str {
+    match (platform, palette) {
+        (Platform::Sgb, _) => "Super Game Boy",
+        (_, Some(_)) => "Game Boy",
+        (_, None) => "Autodetect",
+    }
 }
 
 pub fn dmg_only(rom: &Path) -> bool {
@@ -316,14 +331,13 @@ pub fn apply_core_options(
     }
     if which == Core::Mgba {
         core.set_option("mgba_sgb_borders", "OFF");
+        core.set_option("mgba_gb_model", gb_model(platform, palette));
         match palette {
             Some(p) => {
-                core.set_option("mgba_gb_model", "Game Boy");
                 core.set_option("mgba_gb_colors_preset", "0");
                 core.set_option("mgba_gb_colors", p.core_name());
             }
             None => {
-                core.set_option("mgba_gb_model", "Autodetect");
                 core.set_option("mgba_gb_colors_preset", "1");
                 core.set_option("mgba_gb_colors", "GBC Dark Green →A");
             }
@@ -438,6 +452,47 @@ mod tests {
         assert_eq!(
             colour_option(Core::Mgba, Platform::Gb, true),
             Some(("mgba_color_correction", "GBC"))
+        );
+    }
+
+    #[test]
+    fn the_sgb_shelf_boots_a_super_game_boy() {
+        let p = slot_store::GbPalette::parse("SGB 1-A").unwrap();
+        assert_eq!(gb_model(Platform::Sgb, None), "Super Game Boy");
+        assert_eq!(
+            gb_model(Platform::Sgb, Some(GbColors::Palette(p))),
+            "Super Game Boy"
+        );
+        assert_eq!(
+            gb_model(Platform::Gb, Some(GbColors::Palette(p))),
+            "Game Boy"
+        );
+        assert_eq!(gb_model(Platform::Gb, None), "Autodetect");
+        assert_eq!(gb_model(Platform::Gbc, None), "Autodetect");
+    }
+
+    #[test]
+    fn the_sgb_shelf_keeps_the_games_own_palettes() {
+        let dir = tempfile::tempdir().unwrap();
+        let rom = dir.path().join("Kirby's Dream Land 2.gb");
+        std::fs::write(&rom, vec![0u8; 0x150]).unwrap();
+        assert!(dmg_only(&rom));
+        assert_eq!(
+            palette_for(GbColors::Auto, Platform::Gb, &rom, None),
+            Some(GbColors::Auto)
+        );
+        assert_eq!(palette_for(GbColors::Auto, Platform::Sgb, &rom, None), None);
+    }
+
+    #[test]
+    fn gambatte_does_not_run_the_sgb_shelf() {
+        assert!(!Core::Gambatte.runs(Platform::Sgb));
+        assert!(Core::Mgba.runs(Platform::Sgb));
+        assert!(!Core::Gpsp.runs(Platform::Sgb));
+        let dir = tempfile::tempdir().unwrap();
+        assert_eq!(
+            slot_store::core_for_platform(dir.path(), "Kirby", Platform::Sgb, Core::Gambatte),
+            Core::Mgba
         );
     }
 

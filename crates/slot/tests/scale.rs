@@ -14,6 +14,16 @@ fn root_for(platform: Platform) -> TempDir {
         Platform::Gba => tmp_root_with_carts(&["Game", "Zzz"]),
         Platform::Gb => tmp_root_with_gb_carts(&["Game", "Zzz"]),
         Platform::Gbc => tmp_root_with_gbc_carts(&["Game", "Zzz"]),
+        Platform::Sgb => {
+            let d = tmp_root_with_gb_carts(&["Game", "Zzz"]);
+            let games = d.path().join("Games");
+            std::fs::rename(
+                games.join(Platform::Gb.dir_name()),
+                games.join(Platform::Sgb.dir_name()),
+            )
+            .unwrap();
+            d
+        }
         Platform::Gbav => {
             let d = tmp_root_with_carts(&["Zzz"]);
             let dir = d.path().join("Games").join(Platform::Gbav.dir_name());
