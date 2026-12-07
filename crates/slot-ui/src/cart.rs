@@ -89,7 +89,7 @@ pub fn folder_gb_shell(cart: &Cart) -> Option<GbShell> {
         Platform::Gba | Platform::Gbav => None,
         #[cfg(feature = "nds")]
         Platform::Nds => None,
-        Platform::Gb | Platform::Gbc => Some(match cart.shell.map(|c| c.outline) {
+        Platform::Gb | Platform::Gbc | Platform::Sgb => Some(match cart.shell.map(|c| c.outline) {
             Some(Outline::Notched) => GbShell::Notched,
             Some(Outline::Rounded) => GbShell::Rounded,
             _ if cart.platform == Platform::Gbc => GbShell::Rounded,
@@ -130,7 +130,7 @@ pub fn gb_shell_of(cart: &Cart) -> Option<GbShell> {
         Platform::Gba | Platform::Gbav => None,
         #[cfg(feature = "nds")]
         Platform::Nds => None,
-        Platform::Gb | Platform::Gbc => Some(match cart.shell.map(|c| c.outline) {
+        Platform::Gb | Platform::Gbc | Platform::Sgb => Some(match cart.shell.map(|c| c.outline) {
             Some(Outline::Notched) => GbShell::Notched,
             Some(Outline::Rounded) => GbShell::Rounded,
             _ => match slot_store::gb::cached_class(&cart.rom) {
@@ -217,7 +217,7 @@ pub fn seated_box(platform: Platform) -> (u32, u32) {
             (SEATED_H * bitmaps::DS_CART_W + bitmaps::DS_CART_H / 2) / bitmaps::DS_CART_H,
             SEATED_H,
         ),
-        Platform::Gb | Platform::Gbc => (SEATED_W, GB_SEATED_H),
+        Platform::Gb | Platform::Gbc | Platform::Sgb => (SEATED_W, GB_SEATED_H),
     }
 }
 
@@ -226,7 +226,7 @@ pub fn cart_box(platform: Platform) -> (u32, u32) {
         Platform::Gba | Platform::Gbav => Shape::Gba,
         #[cfg(feature = "nds")]
         Platform::Nds => Shape::Ds,
-        Platform::Gb | Platform::Gbc => Shape::Gb(GbShell::Notched),
+        Platform::Gb | Platform::Gbc | Platform::Sgb => Shape::Gb(GbShell::Notched),
     });
     (s.w, s.h)
 }

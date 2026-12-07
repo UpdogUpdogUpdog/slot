@@ -3035,7 +3035,7 @@ impl App {
 
     pub fn resolved_bezel(&self, platform: Platform) -> BezelPick {
         match (platform, self.overlay_file(platform)) {
-            (Platform::Gb | Platform::Gbc, None) => BezelPick::Default,
+            (Platform::Gb | Platform::Gbc | Platform::Sgb, None) => BezelPick::Default,
             _ => BezelPick::None,
         }
     }
@@ -3763,14 +3763,14 @@ impl App {
 
     fn scale_of(&self, platform: Platform) -> Scale {
         match platform {
-            Platform::Gb | Platform::Gbc => Scale::SpFrame,
+            Platform::Gb | Platform::Gbc | Platform::Sgb => Scale::SpFrame,
             _ => Scale::Fit,
         }
     }
 
     fn stretch_of(&self, platform: Platform) -> Stretch {
         match platform {
-            Platform::Gb | Platform::Gbc => Stretch::FullScreen,
+            Platform::Gb | Platform::Gbc | Platform::Sgb => Stretch::FullScreen,
             _ => Stretch::Classic,
         }
     }
@@ -4417,7 +4417,7 @@ impl App {
             Platform::Gba | Platform::Gbav => Shader::Grid,
             #[cfg(feature = "nds")]
             Platform::Nds => Shader::Off,
-            Platform::Gb | Platform::Gbc => Shader::Simpletex,
+            Platform::Gb | Platform::Gbc | Platform::Sgb => Shader::Simpletex,
         }
     }
 
@@ -4446,7 +4446,7 @@ impl App {
             Platform::Gba | Platform::Gbav => self.state.colour_correction_gba,
             #[cfg(feature = "nds")]
             Platform::Nds => false,
-            Platform::Gb => self.state.colour_correction_gb,
+            Platform::Gb | Platform::Sgb => self.state.colour_correction_gb,
             Platform::Gbc => self.state.colour_correction_gbc,
         }
     }
@@ -6307,7 +6307,7 @@ impl App {
                 Platform::Gba | Platform::Gbav => QuickRow::GbaColourCorrection,
                 #[cfg(feature = "nds")]
                 Platform::Nds => QuickRow::GbaColourCorrection,
-                Platform::Gb => QuickRow::GbColourCorrection,
+                Platform::Gb | Platform::Sgb => QuickRow::GbColourCorrection,
                 Platform::Gbc => QuickRow::GbcColourCorrection,
             };
             self.change_setting(row, true);
@@ -12265,7 +12265,7 @@ impl App {
                     slot_ui::DS_LABEL_H,
                 ],
             ),
-            Platform::Gb => (
+            Platform::Gb | Platform::Sgb => (
                 0.72,
                 [
                     slot_ui::GB_LABEL_X,
@@ -15407,7 +15407,7 @@ struct OverlayScan {
 pub fn overlay_slot(platform: Platform) -> usize {
     match platform {
         Platform::Gba | Platform::Gbav => 0,
-        Platform::Gb => 1,
+        Platform::Gb | Platform::Sgb => 1,
         Platform::Gbc => 2,
         #[cfg(feature = "nds")]
         Platform::Nds => 3,

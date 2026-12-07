@@ -46,7 +46,7 @@ fn label_band(c: &Cart) -> (f32, f32) {
         Platform::Gba | Platform::Gbav => (LABEL_Y as f32, LABEL_H as f32),
         #[cfg(feature = "nds")]
         Platform::Nds => (slot_ui::DS_LABEL_Y as f32, slot_ui::DS_LABEL_H as f32),
-        Platform::Gb | Platform::Gbc => (GB_LABEL_Y as f32, GB_LABEL_H as f32),
+        Platform::Gb | Platform::Gbc | Platform::Sgb => (GB_LABEL_Y as f32, GB_LABEL_H as f32),
     };
     let k = seated_box(c.platform).1 as f32 / cart_box(c.platform).1 as f32;
     (y * k, h * k)

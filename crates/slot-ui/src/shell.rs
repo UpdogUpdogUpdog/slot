@@ -84,7 +84,7 @@ pub fn shell_for(cart: &Cart) -> Shell {
         Platform::Gba | Platform::Gbav => gba_shell_for(&gba_code(cart)),
         #[cfg(feature = "nds")]
         Platform::Nds => gba_shell_for(""),
-        Platform::Gb | Platform::Gbc => gb_shell_for(&cart.rom),
+        Platform::Gb | Platform::Gbc | Platform::Sgb => gb_shell_for(&cart.rom),
     }
 }
 
@@ -99,8 +99,10 @@ pub fn indexed_shell(cart: &Cart) -> Option<Shell> {
         },
         #[cfg(feature = "nds")]
         Platform::Nds => None,
-        Platform::Gb | Platform::Gbc => slot_store::header_index::peek_gb_header(&cart.rom)
-            .map(|h| gb_shell_from(h.as_ref(), &cart.rom)),
+        Platform::Gb | Platform::Gbc | Platform::Sgb => {
+            slot_store::header_index::peek_gb_header(&cart.rom)
+                .map(|h| gb_shell_from(h.as_ref(), &cart.rom))
+        }
     }
 }
 
