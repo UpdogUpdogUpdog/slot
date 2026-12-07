@@ -8,8 +8,8 @@ If you use two cards, all of this is on the one in `SD2`.
 
 | Folder                                  | What's in it                        |
 |-----------------------------------------|-------------------------------------|
-| `Games/GBA`, `Games/GBAV`, `Games/GB`, `Games/GBC`     | Your games                          |
-| `Labels/GBA`, `Labels/GBAV`, `Labels/GB`, `Labels/GBC` | Cart labels                         |
+| `Games/GBA`, `Games/GBAV`, `Games/GB`, `Games/GBC`, `Games/SGB` | Your games                 |
+| `Labels/GBA`, `Labels/GBAV`, `Labels/GB`, `Labels/GBC`, `Labels/SGB` | Cart labels           |
 | `Saves/`                                | Battery saves, the game's own saves |
 | `States/`                               | Save states                         |
 | `Screenshots/`                          | Your screenshots                    |
@@ -31,8 +31,11 @@ slot makes any of these that are missing when it boots, except `Screenshots/`, w
 | `Games/GBAV` | `.gba`       |
 | `Games/GB`  | `.gb`, `.gbc` |
 | `Games/GBC` | `.gb`, `.gbc` |
+| `Games/SGB` | `.gb`, `.gbc` |
 
 The folder decides which shelf a game goes on.
+
+Games in `Games/SGB` always run on mGBA as a Super Game Boy, so games made for it use their own colours. The Super Game Boy border stays off, so the picture is the same size as on the GB shelf, and the shelf uses the GB bezels and overlays. Saves, states and labels for these games live in the matching `SGB` folders, so move them across with a game you move from `Games/GB`.
 
 !!! warning "ROMs must be unzipped!"
 
